@@ -1,0 +1,192 @@
+:root {
+    --pink-1: #ffeaf3;
+    --pink-2: #ffd6e7;
+    --pink-3: #ffc1d9;
+    --pink-accent: #ff7fa8;
+    --pink-deep: #e85f8d;
+    --text: #6b3a4f;
+    --text-soft: #a06b80;
+    --white: #fffafc;
+    --shadow: 0 12px 34px rgba(232, 95, 141, .22);
+    --radius: 22px;
+    font-size: 16px;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+    margin: 0;
+    min-height: 100%;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--text);
+    background: linear-gradient(160deg, var(--pink-1) 0%, var(--pink-2) 55%, var(--pink-3) 100%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+/* ---------- Декор ---------- */
+.decor { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.decor .pushin { position: absolute; opacity: .55; animation: float 7s ease-in-out infinite; }
+@keyframes float {
+    0%,100% { transform: translateY(0) rotate(-4deg); }
+    50%     { transform: translateY(-16px) rotate(4deg); }
+}
+
+/* ---------- Контейнер ---------- */
+.app {
+    position: relative;
+    z-index: 1;
+    max-width: 460px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: 24px 18px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.dev-banner {
+    position: relative; z-index: 2;
+    margin: 10px auto; max-width: 460px;
+    background: #fff3f8; border: 1px dashed var(--pink-accent);
+    color: var(--pink-deep); font-size: .8rem;
+    padding: 8px 12px; border-radius: 12px; text-align: center;
+}
+
+/* ---------- Загрузчик ---------- */
+.loader { text-align: center; color: var(--text-soft); animation: fadeIn .4s ease; }
+.loader-cat { width: 90px; height: 90px; margin: 0 auto 14px; animation: bounce 1.2s ease-in-out infinite; }
+@keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+
+/* ---------- Шаг (карточка вопроса) ---------- */
+.step {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 26px 22px 28px;
+    text-align: center;
+}
+.step.entering { animation: stepIn .5s cubic-bezier(.22,.9,.31,1.2) both; }
+.step.leaving  { animation: stepOut .35s ease-in both; }
+@keyframes stepIn  { from{opacity:0; transform:translateY(34px) scale(.96)} to{opacity:1; transform:none} }
+@keyframes stepOut { from{opacity:1; transform:none} to{opacity:0; transform:translateY(-26px) scale(.97)} }
+@keyframes fadeIn  { from{opacity:0} to{opacity:1} }
+
+.step-cat { margin: 0 auto 6px; }
+.step h1 { font-size: 1.45rem; line-height: 1.25; margin: 6px 0 4px; color: var(--pink-deep); }
+.step .subtitle { color: var(--text-soft); font-size: .92rem; margin: 0 0 18px; }
+
+/* прогресс-точки */
+.progress { display: flex; gap: 7px; justify-content: center; margin: 0 0 16px; }
+.progress .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pink-3); transition: .3s; }
+.progress .dot.active { background: var(--pink-accent); transform: scale(1.35); }
+.progress .dot.done   { background: var(--pink-deep); }
+
+/* ---------- Кнопки-варианты ---------- */
+.options { display: flex; flex-direction: column; gap: 12px; }
+.opt {
+    border: 2px solid var(--pink-2);
+    background: #fff;
+    color: var(--text);
+    border-radius: 16px;
+    padding: 14px 16px;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s;
+    display: flex; align-items: center; gap: 10px;
+    text-align: left;
+}
+.opt:hover { transform: translateY(-2px) scale(1.02); border-color: var(--pink-accent); box-shadow: var(--shadow); }
+.opt:active { transform: scale(.97); }
+.opt.selected { animation: pop .4s ease; border-color: var(--pink-deep); background: var(--pink-1); }
+@keyframes pop { 0%{transform:scale(1)} 40%{transform:scale(1.08)} 100%{transform:scale(1)} }
+.opt .emoji { font-size: 1.3rem; }
+.opt .opt-body { flex: 1; }
+.opt .opt-hint { display: block; font-size: .78rem; color: var(--text-soft); margin-top: 2px; }
+.opt .opt-link {
+    font-size: .8rem; color: var(--pink-deep); text-decoration: none;
+    border: 1px solid var(--pink-3); border-radius: 10px; padding: 4px 8px; white-space: nowrap;
+}
+.opt .opt-link:hover { background: var(--pink-1); }
+
+/* большие кнопки «да» */
+.opt.big { justify-content: center; font-size: 1.25rem; font-weight: 600; padding: 18px; }
+.opt.yes { background: linear-gradient(135deg, var(--pink-accent), var(--pink-deep)); color: #fff; border: none; box-shadow: var(--shadow); animation: heartbeat 1.6s ease-in-out infinite; }
+@keyframes heartbeat { 0%,100%{transform:scale(1)} 12%{transform:scale(1.06)} 24%{transform:scale(1)} 36%{transform:scale(1.04)} }
+
+/* убегающее «Нет» */
+.opt.no { position: relative; background:#f4f4f6; color:#9a9aa5; border-color:#e3e3ea; font-size:.95rem; transition: left .55s cubic-bezier(.22,.9,.3,1.2), top .55s cubic-bezier(.22,.9,.3,1.2), transform .3s; }
+.opt.no.fleeing { position: fixed; z-index: 50; margin: 0; }
+
+/* группы (где гуляем / куда кушать) */
+.groups { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.group-chip {
+    border: 2px solid var(--pink-2); background:#fff; border-radius:16px;
+    padding: 16px 10px; cursor:pointer; transition: transform .18s, box-shadow .18s, border-color .18s;
+    display:flex; flex-direction:column; align-items:center; gap:6px;
+}
+.group-chip:hover { transform: translateY(-3px); border-color: var(--pink-accent); box-shadow: var(--shadow); }
+.group-chip .g-emoji { font-size: 1.9rem; }
+.group-chip .g-label { font-size: .92rem; font-weight: 600; }
+
+.back-link { display:inline-block; margin: 0 0 12px; color: var(--text-soft); cursor:pointer; font-size:.85rem; }
+.back-link:hover { color: var(--pink-deep); }
+
+/* выбор даты */
+.dates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.date-chip {
+    border:2px solid var(--pink-2); background:#fff; border-radius:14px; padding:12px 6px; cursor:pointer;
+    transition: transform .18s, border-color .18s, box-shadow .18s; text-align:center;
+}
+.date-chip:hover { transform: translateY(-2px); border-color: var(--pink-accent); box-shadow: var(--shadow); }
+.date-chip.selected { background: var(--pink-1); border-color: var(--pink-deep); }
+.date-chip .d-day { font-size: 1.3rem; font-weight: 700; color: var(--pink-deep); }
+.date-chip .d-mon { font-size: .75rem; color: var(--text-soft); }
+.date-chip .d-wd  { font-size: .72rem; color: var(--text-soft); }
+
+/* ---------- Итоговая сводка ---------- */
+.summary-list { text-align: left; margin: 8px 0 18px; }
+.summary-row { display:flex; gap:8px; padding:10px 0; border-bottom:1px dashed var(--pink-2); }
+.summary-row:last-child { border-bottom:none; }
+.summary-row .s-key { color: var(--text-soft); font-size:.85rem; min-width: 92px; }
+.summary-row .s-val { font-weight:600; flex:1; }
+.summary-row .s-val a { color: var(--pink-deep); font-size:.78rem; display:block; text-decoration:none; }
+
+.cta {
+    width:100%; border:none; border-radius:18px; padding:16px;
+    background: linear-gradient(135deg, var(--pink-accent), var(--pink-deep));
+    color:#fff; font-size:1.15rem; font-weight:700; cursor:pointer; box-shadow: var(--shadow);
+    transition: transform .15s;
+}
+.cta:hover { transform: translateY(-2px) scale(1.01); }
+.cta:active { transform: scale(.97); }
+.cta:disabled { opacity:.6; cursor: default; transform:none; }
+
+/* экран «не для тебя» / «отправлено» */
+.fullscreen { text-align:center; }
+.fullscreen h1 { color: var(--pink-deep); }
+.fullscreen p { color: var(--text-soft); }
+
+/* ---------- Placeholder картинки Пушина ---------- */
+.pushin { display:inline-block; }
+.pushin img { width:100%; height:100%; object-fit: contain; display:block; }
+.pushin.placeholder {
+    border: 2px dashed var(--pink-accent);
+    border-radius: 14px;
+    background: #fff5f9;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    color: var(--pink-deep); padding: 4px; text-align:center; overflow:hidden;
+}
+.pushin.placeholder .ph-name { font-size: .62rem; font-weight:700; word-break: break-all; line-height:1.1; }
+.pushin.placeholder .ph-size { font-size: .56rem; color: var(--text-soft); }
+.pushin.placeholder .ph-cap  { font-size: .56rem; color: var(--text-soft); margin-top:2px; }
+.pushin.placeholder svg { width: 46%; height: 46%; opacity:.8; }
+
+/* конфетти-сердечки */
+.heart-burst { position: fixed; z-index: 60; pointer-events:none; font-size: 1.4rem; animation: rise 1.5s ease-out forwards; }
+@keyframes rise { 0%{opacity:1; transform: translateY(0) scale(.6)} 100%{opacity:0; transform: translateY(-160px) scale(1.3)} }
+
+@media (max-width: 380px) {
+    .groups { grid-template-columns: 1fr 1fr; }
+    .step h1 { font-size: 1.25rem; }
+}
